@@ -1,0 +1,32 @@
+# Build / IDE
+bin/
+obj/
+out/
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+*.DotSettings.user
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs / runtime
+logs/
+*.log
+
+# Local secrets
+appsettings.*.json
+!appsettings.json
+!appsettings.Development.json
+
+# .NET
+project.lock.json
+TestResults/
+*.trx
+.nupkg/
+
+# dotnet tools cache
+.dotnet/
