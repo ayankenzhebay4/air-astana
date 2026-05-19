@@ -24,7 +24,9 @@ public class ExceptionHandlingMiddleware
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Unhandled exception on {Method} {Path}", context.Request.Method, context.Request.Path);
+            if (ex is not ValidationException and not AuthenticationException and not NotFoundException)
+                _logger.LogError(ex, "Unhandled exception on {Method} {Path}", context.Request.Method, context.Request.Path);
+
             await WriteProblemAsync(context, ex);
         }
     }

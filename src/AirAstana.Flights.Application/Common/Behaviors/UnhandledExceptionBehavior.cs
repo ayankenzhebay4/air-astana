@@ -1,3 +1,4 @@
+using AirAstana.Flights.Application.Common.Exceptions;
 using MediatR;
 using Microsoft.Extensions.Logging;
 
@@ -19,10 +20,11 @@ public class UnhandledExceptionBehavior<TRequest, TResponse> : IPipelineBehavior
         {
             return await next();
         }
-        catch (Exception ex)
+        catch (Exception ex) when (ex is not ValidationException
+                                       and not AuthenticationException
+                                       and not NotFoundException)
         {
-            var requestName = typeof(TRequest).Name;
-            _logger.LogError(ex, "Unhandled exception for request {RequestName} {@Request}", requestName, request);
+            _logger.LogError(ex, "Unhandled exception for request {RequestName} {@Request}", typeof(TRequest).Name, request);
             throw;
         }
     }
